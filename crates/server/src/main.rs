@@ -4,13 +4,14 @@ mod pdf2md;
 #[allow(dead_code)]
 mod privacy;
 mod routes;
+mod security_headers;
 mod state;
 #[cfg(test)]
 mod test_support;
 
 use axum::body::Body;
 use axum::http::{header, Method, Request, StatusCode};
-use axum::middleware::map_request;
+use axum::middleware::{map_request, map_response_with_state};
 use axum::Router;
 use std::net::SocketAddr;
 use std::path::PathBuf;
@@ -92,6 +93,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     info!("Using static assets directory: {:?}", static_dir);
 
+    let csp = std::sync::Arc::new(crate::security_headers::CspConfig::from_static_dir(
+        &static_dir,
+    ));
+
     let app = if static_dir.exists() {
         let index_file = static_dir.join("index.html");
 
@@ -156,6 +161,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .layer(map_request(spa_rewrite))
             .with_state(state)
             .layer(TraceLayer::new_for_http())
+            .layer(map_response_with_state(
+                csp.clone(),
+                crate::security_headers::security_headers,
+            ))
     } else {
         info!("Static directory not found yet; mounting fallback API root.");
         Router::new()
@@ -168,6 +177,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             })
             .with_state(state)
             .layer(TraceLayer::new_for_http())
+            .layer(map_response_with_state(
+                csp,
+                crate::security_headers::security_headers,
+            ))
     };
 
     let port: u16 = std::env::var("PORT")

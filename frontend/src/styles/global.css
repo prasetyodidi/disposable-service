@@ -58,3 +58,10 @@ body {
   color: var(--color-dark-ink);
 }
 
+
+/* Astro injects an equivalent inline <style>, which the CSP blocks; keep layout correct via this external sheet. */
+astro-island,
+astro-slot,
+astro-static-slot {
+  display: contents;
+}
