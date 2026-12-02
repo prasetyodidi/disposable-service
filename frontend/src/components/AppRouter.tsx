@@ -6,11 +6,12 @@ import { FloatingMonitor } from './FloatingMonitor';
 import { MetadataScrubber } from './MetadataScrubber';
 import { RedactorPage } from './RedactorPage';
 import { PdfToMarkdown } from './PdfToMarkdown';
+import { WatermarkEditor } from './WatermarkEditor';
 import { SetupCard } from './SetupCard';
 import { LoginCard } from './LoginCard';
 
 interface AppRouterProps {
-  page: 'dashboard' | 'pandoc' | 'monitor' | 'scrubber' | 'redactor' | 'pdf-to-markdown' | 'setup' | 'login';
+  page: 'dashboard' | 'pandoc' | 'monitor' | 'scrubber' | 'redactor' | 'pdf-to-markdown' | 'watermark' | 'setup' | 'login';
 }
 
 // Peta page prop → pathname yang diharapkan
@@ -21,6 +22,7 @@ const PAGE_PATH: Record<AppRouterProps['page'], string> = {
   scrubber: '/scrubber',
   redactor: '/redactor',
   'pdf-to-markdown': '/pdf-to-markdown',
+  watermark: '/watermark',
   setup: '/setup',
   login: '/login',
 };
@@ -136,8 +138,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({ page }) => {
       {page === 'scrubber' && <MetadataScrubber />}
       {page === 'redactor' && <RedactorPage />}
       {page === 'pdf-to-markdown' && <PdfToMarkdown />}
+      {page === 'watermark' && <WatermarkEditor />}
       {page === 'dashboard' && <DashboardView />}
-      {page !== 'monitor' && <FloatingMonitor />}
+      {page !== 'monitor' && page !== 'watermark' && <FloatingMonitor />}
     </>
   );
 };

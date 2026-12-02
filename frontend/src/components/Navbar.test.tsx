@@ -56,3 +56,32 @@ describe('DashboardView PDF to Markdown card', () => {
     expect(container.querySelectorAll('a[href="/pdf-to-markdown"]')).toHaveLength(1);
   });
 });
+
+describe('Navbar Watermark Dokumen link', () => {
+  const OLD = ['/', '/pandoc', '/monitor', '/scrubber', '/redactor', '/pdf-to-markdown'];
+  it('shows a desktop link to /watermark named "Watermark Dokumen"', () => {
+    render(<Navbar currentPath="/" />);
+    const desktopNav = screen.getAllByRole('navigation', { name: 'Primary' })[0];
+    const link = within(desktopNav).getByRole('link', { name: /Watermark/ });
+    expect(link.getAttribute('href')).toBe('/watermark');
+    expect((link.getAttribute('aria-label') ?? link.textContent) as string).toContain('Watermark');
+  });
+  it('sets aria-current="page" only on /watermark when active, and not on it elsewhere', () => {
+    const { unmount } = render(<Navbar currentPath="/watermark" />);
+    const current = document.querySelectorAll('[aria-current="page"]');
+    expect(current).toHaveLength(1);
+    expect(current[0].getAttribute('href')).toBe('/watermark');
+    unmount();
+    render(<Navbar currentPath="/scrubber" />);
+    expect(document.querySelector('a[href="/watermark"]')?.hasAttribute('aria-current')).toBe(false);
+  });
+  it('lists the link in the mobile "Menu" and keeps the 6 older links unchanged', () => {
+    render(<Navbar currentPath="/" />);
+    fireEvent.click(screen.getByRole('button', { name: /Menu/ }));
+    const mobileNav = document.getElementById('mobile-nav') as HTMLElement;
+    const hrefs = within(mobileNav).getAllByRole('link').map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('/watermark');
+    for (const h of OLD) expect(hrefs).toContain(h);
+    expect(within(mobileNav).getByRole('link', { name: 'Watermark Dokumen' }).getAttribute('href')).toBe('/watermark');
+  });
+});

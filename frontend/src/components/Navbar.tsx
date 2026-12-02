@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { href: '/scrubber', label: 'Metadata Scrubber', short: 'Scrubber' },
   { href: '/redactor', label: 'Secret Redactor', short: 'Redactor' },
   { href: '/pdf-to-markdown', label: 'PDF to Markdown', short: 'PDF → MD' },
+  { href: '/watermark', label: 'Watermark Dokumen', short: 'Watermark' },
 ] as const;
 
 const iconButton =
@@ -102,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onLogout }) =
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <ThemeToggle />
-            <BurnButton />
+            <BurnButton disableSse={currentPath === '/watermark'} />
             <div className="relative" ref={accountRef}>
               <button
                 type="button"

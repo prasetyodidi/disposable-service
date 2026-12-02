@@ -6,8 +6,14 @@ import { BurnOverlay } from './BurnOverlay';
 
 const BURN_TIMEOUT_MS = 10_000;
 const DEMO_COUNTDOWN_SECONDS = 3;
+export const BURN_START_EVENT = 'workspace:burn-start';
 
-export const BurnButton: React.FC = () => {
+interface BurnButtonProps {
+  /** Halaman tanpa Burn_Events_Stream (/watermark): laporan diambil dari respons POST. */
+  disableSse?: boolean;
+}
+
+export const BurnButton: React.FC<BurnButtonProps> = ({ disableSse = false }) => {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [sending, setSending] = useState(false);
@@ -20,6 +26,7 @@ export const BurnButton: React.FC = () => {
     inFlight.current = true;
     setSending(true);
     setError(null);
+    window.dispatchEvent(new CustomEvent(BURN_START_EVENT));
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), BURN_TIMEOUT_MS);
     try {
@@ -106,7 +113,7 @@ export const BurnButton: React.FC = () => {
       )}
 
       {confirmOpen && <BurnConfirmDialog onConfirm={confirm} onCancel={cancelConfirm} />}
-      <BurnOverlay report={report} onReport={handleReport} />
+      <BurnOverlay report={report} onReport={handleReport} disableSse={disableSse} />
     </>
   );
 };

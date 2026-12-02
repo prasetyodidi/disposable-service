@@ -10,9 +10,11 @@ interface BurnOverlayProps {
   report: AuditReport | null;
   /** Dipanggil saat event `burn` diterima lewat EventSource (burn dipicu MCP). */
   onReport: (report: AuditReport) => void;
+  /** Jangan membuka GET /api/burn/events (halaman /watermark, Req 7.8). */
+  disableSse?: boolean;
 }
 
-export const BurnOverlay: React.FC<BurnOverlayProps> = ({ report, onReport }) => {
+export const BurnOverlay: React.FC<BurnOverlayProps> = ({ report, onReport, disableSse = false }) => {
   const [remaining, setRemaining] = useState(BURN_ANIMATION_SECONDS);
   const [done, setDone] = useState(false);
   const onReportRef = useRef(onReport);
@@ -20,6 +22,7 @@ export const BurnOverlay: React.FC<BurnOverlayProps> = ({ report, onReport }) =>
 
   // Berlangganan burn yang dipicu MCP.
   useEffect(() => {
+    if (disableSse) return;
     if (typeof EventSource === 'undefined') return;
     const es = new EventSource('/api/burn/events');
     const handler = (ev: MessageEvent) => {
@@ -38,7 +41,7 @@ export const BurnOverlay: React.FC<BurnOverlayProps> = ({ report, onReport }) =>
       es.removeEventListener('burn', handler as EventListener);
       es.close();
     };
-  }, []);
+  }, [disableSse]);
 
   // Animasi hitung mundur dimulai begitu laporan ada.
   useEffect(() => {
