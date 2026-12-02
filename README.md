@@ -16,6 +16,7 @@ Styled with the **Airbnb Inspired Design System** using **Tailwind CSS v4** on t
 * **Pre-Built Docker Container:** Multi-stage image packaging the static Astro frontend, compiled Rust backend, Pandoc, and `pdflatex`.
 * **Privacy Micro-Apps:** Metadata Scrubber (JPEG/PNG/PDF), Secret Redactor, and JWT Inspector, all processed in memory with no third-party calls.
 * **PDF to Markdown:** Converts text-layer PDFs to Markdown in memory (page `/pdf-to-markdown`, MCP tool `pdf_to_markdown`). See [PDF to Markdown](#-pdf-to-markdown).
+* **Watermark Dokumen:** Adds a watermark to ID document photos entirely in the browser (page `/watermark`), with 0 upload. See [Watermark Dokumen](#-watermark-dokumen).
 * **Burn Workspace:** One-action emergency destruction that wipes in-memory storage, proves 0 bytes remain, and stops the server process.
 
 ---
@@ -433,6 +434,64 @@ The MCP tool is `pdf_to_markdown` (see [Available Tools](#available-tools)).
 ### Licensing
 
 Extraction uses `pdftohtml` from poppler-utils (GPL). It runs only as a separate subprocess and is not linked into the Rust binary.
+
+---
+
+## 🖼 Watermark Dokumen
+
+Add a visible watermark (for example "Untuk pendaftaran bank – 17 Agustus 2025") to a photo of an ID document such as a KTP, SIM, Kartu Keluarga, Paspor or NPWP, so a leaked copy cannot be reused for another purpose. The page is `/watermark` and requires a signed-in session (without one you are redirected to login).
+
+### Flow
+
+1. Choose or drop one image (JPEG, PNG or WebP). If you drop several, only the first is used and a notice is shown.
+2. Pick a Document Preset or type your own text (max 200 characters), then adjust font, size, color, rotation, opacity and position (Tiled or Single mode with 9 anchors). A preview updates immediately.
+3. Choose PNG or JPEG and click Download. The file is named `watermarked-<yyyymmdd-HHMMSS>.<png|jpg>` and never contains the original file name.
+4. Click Reset (or use the Burn button) to release everything.
+
+### Client-Side Guarantees
+
+* **0 upload:** The image is decoded, drawn and exported in the browser with Canvas. The page makes no `fetch`, `XMLHttpRequest`, `EventSource` or `WebSocket` call while you work, and there is no API route for it. It does not open the burn SSE stream or the floating monitor.
+* **Metadata removed by redraw:** The exported file is a fresh Canvas bitmap, so EXIF (GPS, device make/model, Orientation tag), XMP/IPTC and thumbnails are not carried over. The EXIF orientation is applied to the pixels before drawing.
+* **No storage:** Nothing is written to `localStorage`, `sessionStorage`, IndexedDB or Cache Storage. Object URLs are revoked on Reset, on replacing the file, on leaving the page, and when a burn starts.
+
+### Limits and Output
+
+* **Input:** JPEG, PNG or WebP, 25 MB at most, and 40 megapixels at most. The file type is checked from the file header, not only the extension.
+* **Output:** PNG (lossless) or JPEG at quality `0.92`. JPEG has no transparency, so transparent pixels are filled with white.
+* If the browser cannot export the image (for example it is too large), an error asks you to try a smaller image and Download becomes active again.
+
+### Security Headers (CSP)
+
+`disposable-server` adds these headers to every `text/html` response (all static pages, not only `/watermark`). JSON API, SSE and asset responses are not changed.
+
+| Header | Value |
+| :--- | :--- |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'sha256-<hash>'...; connect-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'` |
+| `X-Content-Type-Options` | `nosniff` |
+| `Referrer-Policy` | `no-referrer` |
+
+* There is no `unsafe-eval`, no `unsafe-inline` and no reporting endpoint. `connect-src 'self'` limits network calls to this server.
+* The `sha256-` hashes cover the inline scripts Astro emits. `npm run build` now runs `frontend/scripts/compute-csp-hashes.mjs` after `astro build` and writes them to `dist/csp-hashes.json`. The server reads that file from `STATIC_DIR` at startup.
+* If `csp-hashes.json` is missing or malformed, the server still starts and serves `script-src 'self'` only, so inline scripts are blocked until the frontend is rebuilt.
+
+### Offline E2E Test
+
+A Playwright test (Chromium) loads `/watermark`, goes offline, edits and downloads an image with GPS EXIF, and asserts 0 network requests, no EXIF/GPS in the output, and no leftover Object URLs or browser storage. Another spec loads every page and fails on any CSP violation. From the repository root:
+
+```bash
+# 1. Build the frontend (also writes dist/csp-hashes.json)
+(cd frontend && npm run build)
+
+# 2. Build the server binary that Playwright starts
+cargo build --release -p disposable-server
+
+# 3. Install the browser once, then run the tests
+cd frontend
+npx playwright install chromium
+npx playwright test
+```
+
+Playwright starts `target/release/disposable-server` with `STATIC_DIR=frontend/dist` on its own port. The CI job `e2e` runs the same steps.
 
 ---
 

@@ -43,6 +43,7 @@ Welcome to the **Disposable Service Workspace** repository. This document serves
 │   │       ├── main.rs           # Server entrypoint & static asset fallback
 │   │       ├── state.rs          # AppState (in-memory sessions & password hash)
 │   │       ├── auth.rs           # Argon2 hashing, JWT verification, Axum extractor
+│   │       ├── security_headers.rs # CSP / nosniff / Referrer-Policy middleware for HTML responses
 │   │       └── routes/           # Auth and Pandoc API handlers
 │   └── cli/                      # Deployment CLI control plane (disposable-cli)
 │       └── src/
@@ -51,12 +52,19 @@ Welcome to the **Disposable Service Workspace** repository. This document serves
 │           └── deployer.rs       # Remote docker-compose orchestration
 ├── frontend/                     # Astro 5 + React 19 + Tailwind CSS v4
 │   ├── astro.config.mjs          # Astro config with @tailwindcss/vite & React plugin
-│   ├── package.json              # NPM dependencies and scripts
+│   ├── package.json              # NPM dependencies and scripts (`build` also runs compute-csp-hashes.mjs)
+│   ├── playwright.config.ts      # Playwright (Chromium) config; starts the built disposable-server on STATIC_DIR=frontend/dist
+│   ├── scripts/
+│   │   └── compute-csp-hashes.mjs # Hashes every inline <script> in dist/*.html into dist/csp-hashes.json
+│   ├── tests/e2e/                # Playwright specs (watermark-offline, watermark-roundtrip, csp-pages), helpers.ts, fixtures/
 │   ├── src/
-│   │   ├── styles/global.css     # Tailwind v4 theme & Airbnb tokens (@theme)
-│   │   ├── components/           # React CSR components (Navbar, PandocConverter, etc.)
+│   │   ├── styles/global.css     # Tailwind v4 theme & Airbnb tokens (@theme); astro-island display:contents rule
+│   │   ├── components/           # React CSR components (Navbar, PandocConverter, WatermarkEditor, etc.)
+│   │   ├── hooks/                # useWatermarkCanvas.ts (Canvas load/paint/export), useServerMetrics.ts
+│   │   ├── lib/                  # Pure helpers: watermarkLayout.ts, watermarkFilename.ts, documentPresets.ts,
+│   │   │                         #   drawWatermark.ts, detectImageFormat.ts, validateWatermarkFile.ts, readExifOrientation.ts
 │   │   ├── layouts/Layout.astro  # Astro base HTML template
-│   │   └── pages/                # Static routes (index, login, setup, pandoc)
+│   │   └── pages/                # Static routes (index, login, setup, pandoc, watermark, ...)
 └── deploy/
     ├── Dockerfile                # Multi-stage image build (Frontend + Rust + Pandoc/LaTeX)
     ├── docker-compose.yml        # Target server Compose deployment specification
@@ -116,15 +124,17 @@ DOCKER_PLATFORM=linux/amd64 scripts/test-docker.sh pdf2md   # optional --platfor
 - The container sets `PDF_MD_REQUIRE_TOOLS=1`, so a test that would be skipped for a missing tool fails instead. Use this mode to confirm poppler-dependent tests really ran.
 
 ### CI (GitHub Actions)
-- `.github/workflows/ci.yml` (triggers `workflow_dispatch` and `workflow_call` only) runs two parallel jobs on `ubuntu-latest`, amd64 only:
+- `.github/workflows/ci.yml` (triggers `workflow_dispatch` and `workflow_call` only) runs three parallel jobs on `ubuntu-latest`, amd64 only:
   - `backend`: builds `deploy/Dockerfile.test` and runs `scripts/test-docker.sh`. Because the image sets `PDF_MD_REQUIRE_TOOLS=1`, a poppler-dependent test that would be skipped fails instead.
   - `frontend`: in `frontend/`, runs `npm ci`, `npx tsc --noEmit`, `npm test`, `npm run build`.
+  - `e2e`: builds `disposable-server` in release mode and `frontend/dist` (`npm run build`), installs Chromium (`npx playwright install --with-deps chromium`) and runs `npx playwright test` in `frontend/`. Uploads `frontend/playwright-report/` as an artifact on failure.
 - There is no clippy and no `cargo fmt --check` step.
 - `TEST_CACHE_DIR` (absolute path): `scripts/test-docker.sh` bind-mounts `$TEST_CACHE_DIR/cargo-registry` and `$TEST_CACHE_DIR/cargo-target` instead of the named Docker volumes. CI points it at `${{ runner.temp }}/test-cache` so `actions/cache` can save and restore it.
-- Local equivalents: `scripts/test-docker.sh` (optionally with `TEST_CACHE_DIR=/tmp/disposable-test-cache`) for `backend`; `cd frontend && npm ci && npx tsc --noEmit && npm test && npm run build` for `frontend`.
+- Local equivalents: `scripts/test-docker.sh` (optionally with `TEST_CACHE_DIR=/tmp/disposable-test-cache`) for `backend`; `cd frontend && npm ci && npx tsc --noEmit && npm test && npm run build` for `frontend`; for `e2e`: `cargo build --release -p disposable-server`, then in `frontend/`: `npm run build && npx playwright install chromium && npx playwright test`.
+- Verification commands for any change touching the watermark app or security headers: `cargo test --workspace` (repo root), then in `frontend/`: `npx tsc --noEmit`, `npm test`, `npm run build`, `npx playwright test`.
 - Gating: `publish-image.yml` calls `ci.yml` as job `ci`. On push to `main`, tags `v*.*.*` and `workflow_dispatch`, `build-and-push` waits for `ci` to succeed. On pull requests, `ci` and `build-check` (image build without push) run in parallel, and nothing is pushed.
 - Emergency input `skip_ci` (`workflow_dispatch`): skips `ci` and still runs `build-and-push`, which writes a "CI skipped via skip_ci" warning to the run summary. Only maintainers with write access can dispatch it; use it only in emergencies.
-- Branch protection (manual repository setting, cannot be done from code): the repository owner should protect `main` with required status checks `ci / backend`, `ci / frontend` and `build-check`. Confirm the exact check names on the first run.
+- Branch protection (manual repository setting, cannot be done from code): the repository owner should protect `main` with required status checks `ci / backend`, `ci / frontend`, `ci / e2e` and `build-check`. Confirm the exact check names on the first run.
 - Re-run only failed jobs with `gh run rerun --failed <run-id>` or "Re-run failed jobs" in the UI. If a timing-sensitive or flaky test shows instability, loosen it through its environment variable.
 
 ---
@@ -181,6 +191,19 @@ DOCKER_PLATFORM=linux/amd64 scripts/test-docker.sh pdf2md   # optional --platfor
 - License note: poppler is GPL. It is only executed as a separate subprocess (`pdftohtml`), never linked into the Rust binary.
 - Env vars `PDF_MD_ENGINE`, `PDF_MD_MAX_BYTES`, `PDF_MD_MAX_RESPONSE_BYTES`: see Section 5.7.
 - Tests needing poppler: see "Running Poppler-Dependent Tests in Docker" in Section 3.
+
+**Watermark Dokumen mini app** (`/watermark`, no API route, no MCP tool):
+- Adds a visible watermark to an ID-document image entirely in the browser (Canvas). The image is never uploaded; metadata (EXIF/GPS) is dropped because the output is a fresh Canvas redraw. Limits: JPEG/PNG/WebP input, 25 MB, 40 megapixels. Output PNG or JPEG (quality 0.92), file name `watermarked-<yyyymmdd-HHMMSS>.<png|jpg>`.
+- Files: `frontend/src/pages/watermark.astro`, `components/WatermarkEditor.tsx`, `hooks/useWatermarkCanvas.ts`, and in `lib/`: `watermarkLayout.ts`, `drawWatermark.ts`, `watermarkFilename.ts`, `documentPresets.ts`, `detectImageFormat.ts`, `validateWatermarkFile.ts`, `readExifOrientation.ts`. Property tests are in `lib/watermark/prop_NN.test.ts`.
+- The page does not render `FloatingMonitor` and does not open the burn SSE stream. `BurnButton` dispatches `workspace:burn-start` on `window`; `WatermarkEditor` listens and calls `releaseAll()` (revokes Object URLs, clears the Canvas).
+- **Privacy rule:** watermark modules (`WatermarkEditor.tsx`, `useWatermarkCanvas.ts`, `drawWatermark.ts`, `lib/watermark*.ts`) must not use `fetch`, `XMLHttpRequest`, `EventSource`, `WebSocket`, `localStorage`, `sessionStorage` or `indexedDB`. A static test in `WatermarkEditor.test.tsx` enforces this, and the offline Playwright test asserts zero network requests during editing and download.
+- Tests: vitest (`npm test`) for unit and fast-check properties; Playwright (`frontend/tests/e2e/`) for the offline flow, the PNG round trip (Property 7) and CSP on every page.
+
+**Security headers and CSP** (`crates/server/src/security_headers.rs`):
+- Middleware adds `Content-Security-Policy`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer` only to `text/html` responses (not JSON API, SSE or static assets). CSP: `default-src 'self'; script-src 'self' <hashes>; connect-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`. No `unsafe-eval`, no `unsafe-inline`.
+- `<hashes>` come from `<STATIC_DIR>/csp-hashes.json`, written by `frontend/scripts/compute-csp-hashes.mjs` as the last step of `npm run build`. If the file is missing or malformed the server still starts with `script-src 'self'` only (inline scripts then break, so always build the frontend before running the server).
+- **Rule:** any new inline `<script>` in a page must be covered by `compute-csp-hashes.mjs` (it hashes every inline script in `dist/*.html`). After adding one, run `npm run build` and confirm `dist/csp-hashes.json` contains its hash and `npx playwright test csp-pages` reports no violations. Do not add `unsafe-inline` or event-handler attributes.
+- Known exception: Astro injects an inline `<style>` for `astro-island` (`display: contents`) that the CSP blocks. The equivalent rule is in `frontend/src/styles/global.css`, and `lib/cspCompat.test.ts` checks it. Do not remove that rule.
 
 **MCP tools:** see Section 4.6.
 

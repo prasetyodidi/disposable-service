@@ -1,0 +1,798 @@
+{
+  "pbtResults": {
+    "1.2 Tulis property test pembatasan rentang": {
+      "status": "passed",
+      "lastRunTimestamp": 1796076537490
+    },
+    "1.4 Tulis property test grid Tiled_Mode": {
+      "status": "passed",
+      "lastRunTimestamp": 1796076551002
+    },
+    "1.3 Tulis property test posisi Single_Mode": {
+      "status": "passed",
+      "lastRunTimestamp": 1796076556610
+    },
+    "1.5 Tulis property test ukuran font proporsional": {
+      "status": "passed",
+      "lastRunTimestamp": 1796076556899
+    },
+    "1.6 Tulis property test determinisme layout": {
+      "status": "passed",
+      "lastRunTimestamp": 1796076558814
+    },
+    "1.8 Tulis property test nama berkas unduhan": {
+      "status": "passed",
+      "lastRunTimestamp": 1796076613167
+    },
+    "2.4 Tulis property test validasi ukuran dan resolusi": {
+      "status": "passed",
+      "lastRunTimestamp": 1796076624345
+    },
+    "1.9 Tulis property test Document_Preset": {
+      "status": "passed",
+      "lastRunTimestamp": 1796076633877
+    }
+  },
+  "executionHistory": {
+    "1.1 Implementasikan `frontend/src/lib/watermarkLayout.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076373997
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076386795
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076447809
+      }
+    ],
+    "1.2 Tulis property test pembatasan rentang": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374053
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076506344
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076572309
+      }
+    ],
+    "1.3 Tulis property test posisi Single_Mode": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374103
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076506412
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076572378
+      }
+    ],
+    "1.4 Tulis property test grid Tiled_Mode": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374182
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076506569
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076572556
+      }
+    ],
+    "1.5 Tulis property test ukuran font proporsional": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374220
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076507386
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076573322
+      }
+    ],
+    "1.6 Tulis property test determinisme layout": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374253
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076507724
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076573726
+      }
+    ],
+    "1.7 Implementasikan `watermarkFilename.ts` dan `documentPresets.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374288
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076386878
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076447870
+      }
+    ],
+    "1.8 Tulis property test nama berkas unduhan": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374334
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076579153
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076650233
+      }
+    ],
+    "1.9 Tulis property test Document_Preset": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374372
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076579646
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076651058
+      }
+    ],
+    "1.10 Tulis unit test modul murni": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374404
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076580473
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076651542
+      }
+    ],
+    "2.1 Implementasikan `frontend/src/lib/detectImageFormat.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374438
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076387193
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076448152
+      }
+    ],
+    "2.2 Tulis property test deteksi format": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374473
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076580981
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076652365
+      }
+    ],
+    "2.3 Implementasikan `frontend/src/lib/validateWatermarkFile.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374513
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076387708
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076449006
+      }
+    ],
+    "2.4 Tulis property test validasi ukuran dan resolusi": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374553
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076581486
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076652835
+      }
+    ],
+    "2.5 Implementasikan `frontend/src/lib/readExifOrientation.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374602
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076388511
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076449460
+      }
+    ],
+    "2.6 Tulis unit test deteksi, validasi, dan EXIF": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374634
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076658525
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076746093
+      }
+    ],
+    "3.1 Implementasikan `frontend/src/hooks/useWatermarkCanvas.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374670
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076659329
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076746861
+      }
+    ],
+    "3.2 Tulis unit test hook dan `drawWatermark`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374704
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076753045
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076905351
+      }
+    ],
+    "4.1 Bangun `frontend/src/components/WatermarkEditor.tsx`: unggah, kontrol, pratinjau": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374738
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076753782
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076905456
+      }
+    ],
+    "4.2 Tambah ekspor, unduhan, Reset, dan `releaseAll()` di `WatermarkEditor.tsx`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374774
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078141157
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078222551
+      }
+    ],
+    "4.3 Tulis unit test `WatermarkEditor`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374805
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078233322
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078396665
+      }
+    ],
+    "5.1 Tambah halaman `/watermark` dan page `'watermark'` di `AppRouter`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374845
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078234102
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078397266
+      }
+    ],
+    "5.2 Tambah tautan Navbar dan kartu DashboardView": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374896
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078409533
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078460434
+      }
+    ],
+    "5.3 Nonaktifkan SSE burn di `/watermark` dan sambungkan pembersihan saat Burn": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374940
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078466034
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078520106
+      }
+    ],
+    "5.4 Tulis tes Navbar, DashboardView, AppRouter, dan SSE": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076374974
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078520797
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078612050
+      }
+    ],
+    "6. Checkpoint - frontend": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375010
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078617906
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078677937
+      }
+    ],
+    "7.1 Buat `frontend/scripts/compute-csp-hashes.mjs` dan ubah script build": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375045
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076389118
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076493629
+      }
+    ],
+    "7.2 Tulis tes hasil build `cspHashes.test.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375085
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076660109
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076744453
+      }
+    ],
+    "8.1 Implementasikan `crates/server/src/security_headers.rs` dan pasang di `main.rs`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375117
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076660669
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076745260
+      }
+    ],
+    "8.2 Tulis tes Rust `security_headers` (jalur sukses dan gagal)": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375150
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076754567
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076905513
+      }
+    ],
+    "8.3 Verifikasi halaman lama tetap berfungsi di bawah CSP": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375186
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076755335
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078395818
+      }
+    ],
+    "9. Checkpoint - backend dan frontend": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375222
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078678679
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078738403
+      }
+    ],
+    "10.1 Siapkan Playwright, fixture EXIF/GPS, dan konfigurasi": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375262
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078739179
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078944307
+      }
+    ],
+    "10.2 Tulis `frontend/tests/e2e/watermark-offline.spec.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375304
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078944423
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796081935315
+      }
+    ],
+    "10.3 Tulis `frontend/tests/e2e/watermark-roundtrip.spec.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375388
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078944495
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796081936047
+      }
+    ],
+    "10.4 Tulis `frontend/tests/e2e/csp-pages.spec.ts`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375424
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078945282
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796081936881
+      }
+    ],
+    "10.5 Tambah job CI `e2e` di `.github/workflows/ci.yml`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375453
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078945857
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796081937633
+      }
+    ],
+    "11. Checkpoint - E2E offline harus lulus": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375487
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796081943068
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796082014713
+      }
+    ],
+    "12.1 Perbarui `README.md`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375521
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796082015195
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796082083722
+      }
+    ],
+    "12.2 Perbarui `AGENTS.md`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375554
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796082015902
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796082084246
+      }
+    ],
+    "13. Checkpoint akhir": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076375587
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796082089463
+      },
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796082168534
+      }
+    ],
+    "1. Modul tata letak murni dan utilitas": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076651587
+      }
+    ],
+    "7. Skrip hash CSP pada build frontend": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076744498
+      }
+    ],
+    "2. Deteksi, validasi file, dan orientasi EXIF": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076746141
+      }
+    ],
+    "3. Hook Canvas": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796076905398
+      }
+    ],
+    "8. Middleware Rust `security_headers`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078395869
+      }
+    ],
+    "4. Komponen `WatermarkEditor`": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078396702
+      }
+    ],
+    "5. Halaman, routing, dan wiring navigasi": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796078612124
+      }
+    ],
+    "10. Pengujian end-to-end offline (Playwright)": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796081937731
+      }
+    ],
+    "12. Dokumentasi": [
+      {
+        "executionId": "58bf0a91-755b-4324-87be-2b58cb961c01",
+        "chatSessionId": "sess_2c7c5ea2-4f31-463e-9ffe-e23679ceddb8",
+        "timestamp": 1796082084283
+      }
+    ]
+  }
+}
