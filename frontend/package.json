@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/compute-csp-hashes.mjs",
     "preview": "astro preview",
-    "test": "vitest --run"
+    "test": "vitest --run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
@@ -19,8 +20,10 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
+    "@types/node": "^22.20.7",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "fast-check": "4.10.2",

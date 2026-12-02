@@ -9,3 +9,6 @@ dist/
 !.env.example
 ig/
 graphify-out
+
+frontend/test-results/
+frontend/playwright-report/
